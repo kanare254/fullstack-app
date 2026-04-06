@@ -1,9 +1,18 @@
-const http = require("http");
+const express = require("express");
 
-const server = http.createServer((req, res) => {
-  res.end("Server is running 🚀");
+const app = express();
+
+// Middleware
+app.use(express.json());
+
+// Route
+app.get("/", (req, res) => {
+  res.send("API is running 🚀");
 });
 
-server.listen(3000, () => {
-  console.log("Server running on port 3000");
+app.get("/hello", (req, res) => {
+  res.json({ message: "Hello world 👋" });
 });
+
+const PORT = 3000;
+app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
